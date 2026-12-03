@@ -58,6 +58,13 @@
      words wait for motion.js instead of flashing (its picture never waits); the 700ms mark fades them in if the
      script is late. Keep it on every page. -->
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<!-- the screen's height in px, read before the first paint (references/system.md, Head): Chrome, Brave and the other
+     iOS browsers but Safari resize the page when their toolbar hides on a scroll, and svh and lvh follow it, so a
+     screen sized from them grows and shrinks while the visitor scrolls. This sets --svh and --lvh, which a touch screen
+     holds from its first scroll on (a width change, turning the phone, reads them again; a mouse screen reads them on
+     every resize), and vh-short for a first screen of 700px or less. system.css and layout.css fall back to 100svh and
+     100lvh without it. Keep it on every page. -->
+<script>(()=>{const r=document.documentElement,touch=matchMedia('(pointer: coarse)').matches;let w=innerWidth,held=false;const px=(u)=>{const d=document.createElement('i');d.style.cssText='position:absolute;top:0;left:0;width:0;visibility:hidden;height:100'+u;r.appendChild(d);const h=d.getBoundingClientRect().height;d.remove();return h||innerHeight};const read=()=>{const s=px('svh');r.style.setProperty('--svh',s+'px');r.style.setProperty('--lvh',px('lvh')+'px');r.classList.toggle('vh-short',s<=700)};read();r.classList.add('vh-px');addEventListener('scroll',()=>{held=touch},{once:true,passive:true});addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;read()}else if(!held)read()},{passive:true})})()</script>
 <!-- the grounds' page tokens before the first paint (assets/backgrounds; plain, not deferred) -->
 <script src="assets/backgrounds/backgrounds.js"></script>
 <!-- moments (every kind is dealt one, two on a long page: moments.mjs pick --page <kind>): the guard, then one

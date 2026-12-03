@@ -229,8 +229,8 @@ Read `copy.md`, `copy-voice.md`, `system.md`, `layout-v4.md` and `sections.md` i
 
 5. **Build.** In `starter.html`: set `<html lang data-type data-radius data-buttons data-motion>`
    (lang: the brief's language), the three metas, the head block (title, description, og, icon,
-   theme-color: `system.md`, Head) and the nav class; keep the skip link and the `m-enter` head
-   line; copy only the `<section class="hero …" data-enter>` of
+   theme-color: `system.md`, Head) and the nav class; keep the skip link, the `m-enter` head
+   line and the screen-height head script (`system.md`, Head); copy only the `<section class="hero …" data-enter>` of
    `assets/layout/hero-<id>.html` (never its nav, other sections, footer or credit line; every word
    and picture becomes the client's); move the dealt close and footer out of their `<template>`s
    and delete the rest. Every section is `main > section` with

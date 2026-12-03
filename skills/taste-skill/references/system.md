@@ -224,6 +224,13 @@ Every page's `<head>` holds, as `starter.html` has it:
 - `meta name="theme-color"`: the page ground, `--p-bg` as `start.mjs` prints it.
 - `link rel="canonical"` only with the client's domain; until then it stays a comment and the
   report lists it [share-meta].
+- The screen-height script, as `starter.html` has it, before the first paint. Chrome, Brave and the
+  other iOS browsers but Safari resize the page when their toolbar hides on a scroll, and `svh` and
+  `lvh` follow it, so a hero sized from them grows and shrinks under the visitor's thumb. The script
+  sets `--svh` and `--lvh` in px, which a touch screen holds from its first scroll on (turning the
+  phone reads them again), and `html.vh-short` for a first screen of 700px or less. A page's own
+  screen heights use `var(--svh, 100svh)`, and a short-phone rule uses `.vh-short` rather than a
+  height media query, which would switch while the toolbar comes and goes.
 
 ## Motion
 
